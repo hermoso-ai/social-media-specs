@@ -1,4 +1,4 @@
-# social-media-specs
+# social-media-specs: social media image sizes, character limits and ad specs as data
 
 [![CI](https://github.com/hermoso-ai/social-media-specs/actions/workflows/ci.yml/badge.svg)](https://github.com/hermoso-ai/social-media-specs/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/social-media-specs)](https://www.npmjs.com/package/social-media-specs)
@@ -45,6 +45,26 @@ cat caption.txt | npx social-media-specs fit --json            # pipe text in, g
 ```
 
 The exit code is 1 when something is over a limit, so it drops straight into a pre-publish script or a CI step.
+
+## Use it from an AI agent (Claude, ChatGPT, Cursor)
+
+Agents guess platform limits, and they usually guess `.length`. Give them the real rules instead.
+
+**Claude Code, Cursor, Codex or any agent with a shell:** let it run the CLI before it publishes anything.
+
+```bash
+npx social-media-specs fit "the caption your agent wrote" --json
+```
+
+**As an Agent Skill:** the [`social-media-specs`](https://github.com/hermoso-ai/marketing-skills/tree/main/skills/social-media-specs)
+skill teaches an agent when to check and how each platform counts:
+
+```bash
+npx skills add hermoso-ai/marketing-skills --skill social-media-specs
+```
+
+**ChatGPT, Claude.ai or any chat app that can read a URL:** point it at the JSON, for example
+`https://cdn.jsdelivr.net/npm/social-media-specs/data/placements.json`, and ask it to check your sizes against it.
 
 ## Library
 
